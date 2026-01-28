@@ -1,0 +1,20 @@
+{
+    "widgets": [
+        {
+            "type": "metric",
+            "properties": {
+                "metrics": [
+                    [
+                        "AWS/Billing",
+                        "EstimatedCharges",
+                        "Currency",
+                        "USD"
+                    ]
+                ],
+                "period": 86400,
+                "stat": "Maximum",
+                "title": "Estimated Monthly Cost"
+            }
+        }
+    ]
+}

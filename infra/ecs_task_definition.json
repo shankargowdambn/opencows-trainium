@@ -1,0 +1,18 @@
+{
+    "family": "opencows-infer",
+    "networkMode": "awsvpc",
+    "containerDefinitions": [
+    {
+    "name": "infer",
+    "image": "yourrepo/opencows-infer:latest",
+    "portMappings": [
+    { "containerPort": 8000 },
+    { "containerPort": 50051 }
+    ],
+    "essential": true
+    }
+    ],
+    "requiresCompatibilities": ["FARGATE"],
+    "cpu": "512",
+    "memory": "1024"
+    }

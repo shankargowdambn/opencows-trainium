@@ -1,0 +1,15 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.10
+    commands:
+      - pip install --upgrade pip
+      - pip install -r infra/requirements.txt
+
+  build:
+    commands:
+      - pytest tests -v
+      - pytest tests/smoke -v
+

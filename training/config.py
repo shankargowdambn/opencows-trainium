@@ -1,0 +1,11 @@
+P = 32
+K = 16
+BATCH_SIZE = P * K
+EPOCHS = 100
+LR = 3e-4
+EMBED_DIM = 256
+ARCFACE_MARGIN = 0.3
+ARCFACE_SCALE = 64.0
+MULTI_TRAINIUM = False
+S3_BUCKET = "opencows"
+TRAIN_SHARDS = "pipe:aws s3 cp s3://opencows/data/train/shard-{000..127}.tar -"

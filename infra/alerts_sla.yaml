@@ -1,0 +1,25 @@
+groups:
+- name: inference-sla
+rules:
+- alert: HighLatencyP95
+expr: |
+histogram_quantile(0.95,
+sum(rate(infer_latency_seconds_bucket[5m])) by (le)
+) > 0.3
+for: 3m
+labels:
+severity: critical
+annotations:
+summary: "P95 latency breached"
+
+
+- alert: ErrorBudgetBurn
+expr: |
+sum(rate(infer_requests_total{status="error"}[5m]))
+/
+sum(rate(infer_requests_total[5m])) > 0.001
+for: 5m
+labels:
+severity: critical
+annotations:
+summary: "Error budget burn detected"

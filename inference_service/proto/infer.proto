@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+service InferService {
+  rpc Infer (InferRequest) returns (InferResponse);
+}
+
+message InferRequest {
+  repeated float embedding = 1;
+}
+
+message InferResponse {
+  string decision = 1;
+  string identity = 2;
+  float similarity = 3;
+  float confidence = 4;
+}
+

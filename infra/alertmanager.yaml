@@ -1,0 +1,8 @@
+route:
+receiver: "ops-team"
+
+
+receivers:
+- name: "ops-team"
+sns_configs:
+- topic_arn: arn:aws:sns:ap-south-1:123456789012:opencows-alerts
